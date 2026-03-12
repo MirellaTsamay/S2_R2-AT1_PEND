@@ -1,23 +1,35 @@
-const input = document.getElementById('inputItem');
-const botao = document.getElementById('btnAdicionar');
-const lista = document.getElementById('listaItens');
+const inputTarefa = document.getElementById('inputTarefa');
+const btnAdicionar = document.getElementById('btnAdicionar');
+const listaTarefas = document.getElementById('listaTarefas');
+const mensagem = document.getElementById('mensagem');
 
-botao.addEventListener('click', () => {
-    
-   
-    const texto = input.value;
+btnAdicionar.addEventListener('click', () => {
 
-    
-    if (texto !== "") {
+    const texto = inputTarefa.value.trim(); 
 
+    if (texto === "") {
+
+        mensagem.textContent = "tarefa vazia";
+
+        mensagem.className = "text-danger fw-bold"; 
+    } 
+
+    else {
+        
         const novoItem = document.createElement('li');
 
-        novoItem.textContent = texto; 
-        
+        novoItem.textContent = texto;
+
         novoItem.className = "list-group-item"; 
 
-        lista.appendChild(novoItem);
+        
+        listaTarefas.appendChild(novoItem);
 
-        input.value = "";
+       
+        inputTarefa.value = "";
+
+        mensagem.textContent = "tarefa adicionada ";
+
+        mensagem.className = "text-success fw-bold"; 
     }
 });
